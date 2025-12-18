@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kaleido Fabrics – Fabric Cost Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        .box {
+            width: 440px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .brand {
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        label {
+            font-size: 14px;
+            margin-top: 8px;
+            display: block;
+        }
+        input, select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 3px;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .total {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div class="brand">KALEIDO FABRICS</div>
+    <h2>Fabric Cost Calculator</h2>
+
+    <label>Product Type</label>
+    <select onchange="setDimensions(this.value)">
+        <option value="">Custom</option>
+        <option value="saree">Saree</option>
+        <option value="suit">Suit</option>
+    </select>
+
+    <label>Length (meters)</label>
+    <input type="number" id="length" step="0.01">
+
+    <label>Width (meters)</label>
+    <input type="number" id="width" step="0.01">
+
+    <h3>Warp 1</h3>
+    <label>EPI</label><input type="number" id="epi1">
+    <label>Rate</label><input type="number" id="rate1">
+    <label>Denier</label><input type="number" id="denier1">
+
+    <h3>Warp 2</h3>
+    <label>EPI</label><input type="number" id="epi2">
+    <label>Rate</label><input type="number" id="rate2">
+    <label>Denier</label><input type="number" id="denier2">
+
+    <h3>Weft</h3>
+    <label>PPI</label><input type="number" id="ppi">
+    <label>Rate</label><input type="number" id="rateW">
+    <label>Denier</label><input type="number" id="denierW">
+
+    <h3>Weaving</h3>
+    <label>Pick Rate</label><input type="number" id="pickRate">
+
+    <button onclick="calculate()">Calculate Cost</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function setDimensions(type) {
+    if (type === "saree") {
+        length.value = 6.1;
+        width.value = 1.2;
+    } else if (type === "suit") {
+        length.value = 3.3;
+        width.value = 0.96;
+    }
+}
+
+function calculate() {
+    let L = parseFloat(length.value) || 0;
+    let W = parseFloat(width.value) || 0;
+
+    let warp1 = (epi1.value * W * L * rate1.value * denier1.value) / 9000000;
+    let warp2 = (epi2.value * W * L * rate2.value * denier2.value) / 9000000;
+    let weft  = (ppi.value * W * L * rateW.value * denierW.value) / 9000000;
+    let weaving = ppi.value * pickRate.value * L;
+
+    let total = warp1 + warp2 + weft + weaving;
+
+    output.innerHTML = `
+        Warp 1 Cost: ₹ ${warp1.toFixed(2)}<br>
+        Warp 2 Cost: ₹ ${warp2.toFixed(2)}<br>
+        Weft Cost: ₹ ${weft.toFixed(2)}<br>
+        Weaving Cost: ₹ ${weaving.toFixed(2)}
+        <div class="total">Total Product Cost: ₹ ${total.toFixed(2)}</div>
+    `;
+}
+</script>
+
+</body>
+</html>
